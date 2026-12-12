@@ -1,0 +1,6 @@
+{
+  "name": "VANTA R",
+  "description": "Full-stack luxury automotive showcase and bespoke vehicle configurator for VANTA R.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

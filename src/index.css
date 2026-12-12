@@ -1,0 +1,727 @@
+@import "tailwindcss";
+@import "./styles/font.css";
+
+:root {
+  --stage: #070505;
+  --bar: #2a2525;
+  --card: #342c2c;
+  --text: #ffffff;
+  --muted: #a89c9c;
+  --accent: #c42a2a;
+  --light: #f0ece9;
+  --ltext: #342c2c;
+  --lbar: #e4dfdc;
+  --lcard: #f6f3f1;
+  --lline: #dcd5d1;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background: var(--stage);
+    color: var(--text);
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  button {
+    font: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature VANTA R Configurator Styles (preserved from original index.html) */
+.vanta-configurator-root {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  background: var(--stage);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  user-select: none;
+}
+
+.vanta-configurator-root #app-stage {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.vanta-configurator-root #app-stage.ready {
+  opacity: 1;
+}
+
+.vanta-configurator-root #dark {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: #1a0809;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.vanta-configurator-root header.cfg-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  padding: 0 42px 0 52px;
+  gap: 24px;
+  z-index: 20;
+  cursor: default;
+}
+
+.vanta-configurator-root .brand {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  width: 150px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vanta-configurator-root .tabs {
+  position: relative;
+  display: flex;
+  flex: 0 1 724px;
+  height: 44px;
+  background: var(--bar);
+}
+
+.vanta-configurator-root .tabs button {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 400;
+  color: #e8e2e0;
+  transition: color 0.45s;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.vanta-configurator-root .tabs button.on {
+  color: #1c1717;
+}
+
+.vanta-configurator-root .pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: var(--light);
+}
+
+.vanta-configurator-root .price {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.vanta-configurator-root .next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 28px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.2s, background-color 0.2s;
+  background: none;
+  cursor: pointer;
+}
+
+.vanta-configurator-root .next:hover {
+  opacity: 0.72;
+}
+
+.vanta-configurator-root .next svg {
+  width: 12px;
+  height: 12px;
+}
+
+.vanta-configurator-root #world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.vanta-configurator-root #layers,
+.vanta-configurator-root .layer {
+  position: absolute;
+  inset: 0;
+}
+
+.vanta-configurator-root .layer {
+  isolation: isolate;
+  visibility: hidden;
+}
+
+.vanta-configurator-root .carbox {
+  position: absolute;
+}
+
+.vanta-configurator-root .layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(transparent, #000 24%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(transparent, #000 24%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.vanta-configurator-root #rimbox {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.vanta-configurator-root .slot,
+.vanta-configurator-root .dip,
+.vanta-configurator-root .rs,
+.vanta-configurator-root .rs img {
+  position: absolute;
+}
+
+.vanta-configurator-root .dip {
+  inset: 2%;
+  border-radius: 50%;
+  background: #050404;
+  opacity: 0;
+}
+
+.vanta-configurator-root .rs {
+  inset: 0;
+  opacity: 0;
+}
+
+.vanta-configurator-root .rs img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vanta-configurator-root #ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 110px;
+  z-index: 5;
+}
+
+.vanta-configurator-root #track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+}
+
+.vanta-configurator-root .tk {
+  position: absolute;
+  top: 0;
+  width: 200px;
+  margin-left: -100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.vanta-configurator-root .tk .n {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.vanta-configurator-root .tk .nm {
+  font-size: 22px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.vanta-configurator-root .tk.cur .nm {
+  color: #ffffff;
+}
+
+.vanta-configurator-root .tk .dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-top: 14px;
+}
+
+.vanta-configurator-root .tk:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -21px;
+  top: 12px;
+  width: 1px;
+  height: 58px;
+  background: #2a2424;
+}
+
+.vanta-configurator-root #arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  color: #e8482a;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+}
+
+.vanta-configurator-root #wheelCards,
+.vanta-configurator-root #powerCards,
+.vanta-configurator-root #aeroCards {
+  position: absolute;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.vanta-configurator-root .wc {
+  pointer-events: auto;
+  width: 365px;
+  height: 137px;
+  padding: 0 24px;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+  transition: background-color 0.4s ease-out, color 0.4s ease-out, filter 0.2s;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vanta-configurator-root .wc:hover,
+.vanta-configurator-root .mc:hover {
+  filter: brightness(0.92);
+}
+
+.vanta-configurator-root .wc .t {
+  font-size: 17px;
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.vanta-configurator-root .wc .t i {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--muted);
+  width: 22px;
+}
+
+.vanta-configurator-root .wc .s {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  margin: 6px 0 0 30px;
+}
+
+.vanta-configurator-root .wc img {
+  width: 96px;
+  height: 96px;
+}
+
+.vanta-configurator-root .wc.sel {
+  background: var(--light);
+}
+
+.vanta-configurator-root .wc.sel .t,
+.vanta-configurator-root .wc.sel .t i {
+  color: var(--accent);
+}
+
+.vanta-configurator-root .wc.sel .s {
+  color: #7d726e;
+}
+
+.vanta-configurator-root #interior {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #0b0a0a;
+  clip-path: circle(0px at 50% 50%);
+}
+
+.vanta-configurator-root #frame,
+.vanta-configurator-root .shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.vanta-configurator-root .shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vanta-configurator-root #matCards {
+  position: absolute;
+  left: 28px;
+  right: 56px;
+  bottom: 28px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.vanta-configurator-root .mc {
+  pointer-events: auto;
+  flex: 0 1 210px;
+  min-width: 0;
+  height: 160px;
+  padding: 18px 20px;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transition: background-color 0.35s, color 0.35s, filter 0.2s;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vanta-configurator-root .mc .t {
+  font-size: 14px;
+  line-height: 1.3;
+  display: block;
+}
+
+.vanta-configurator-root .sw {
+  display: flex;
+  height: 70px;
+  width: 100%;
+}
+
+.vanta-configurator-root .sw b {
+  flex: 1;
+  background-size: 200%;
+  background-position: 0 0;
+}
+
+.vanta-configurator-root .sw b + b {
+  background-size: 320%;
+  background-position: 100% 60%;
+  filter: brightness(0.75);
+}
+
+.vanta-configurator-root .mc.sel {
+  background: var(--light);
+  color: var(--accent);
+}
+
+.vanta-configurator-root #light {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: var(--light);
+  color: var(--ltext);
+  clip-path: inset(0 0 0 100%);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.vanta-configurator-root #light .tabs {
+  background: var(--lbar);
+}
+
+.vanta-configurator-root #light .tabs button {
+  color: #6e6461;
+}
+
+.vanta-configurator-root #light .tabs button.on {
+  color: #ffffff;
+}
+
+.vanta-configurator-root #light .pill {
+  background: #121010;
+}
+
+.vanta-configurator-root #light .next {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.vanta-configurator-root #topbox {
+  position: absolute;
+  pointer-events: none;
+}
+
+.vanta-configurator-root #topbox img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+}
+
+.vanta-configurator-root #specs {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.vanta-configurator-root .spec {
+  border: 1px solid var(--lline);
+  background: var(--lcard);
+  padding: 18px 20px;
+  min-height: 92px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.vanta-configurator-root .spec.wide {
+  grid-column: span 2;
+}
+
+.vanta-configurator-root .spec label {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8c827f;
+  margin-bottom: 6px;
+}
+
+.vanta-configurator-root .spec p {
+  font-size: 15px;
+}
+
+.vanta-configurator-root .spec small {
+  font-size: 12px;
+  font-weight: 300;
+  color: #7c726f;
+}
+
+.vanta-configurator-root .fade {
+  flex: none;
+}
+
+.vanta-configurator-root #cDot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.vanta-configurator-root #wThumb {
+  width: 66px;
+  height: 66px;
+}
+
+.vanta-configurator-root #mSw {
+  width: 70px;
+  height: 50px;
+}
+
+@media (max-width: 1100px) {
+  .vanta-configurator-root header.cfg-header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 20px 28px 0;
+    gap: 14px 20px;
+  }
+  .vanta-configurator-root .brand {
+    flex: 1;
+    width: auto;
+  }
+  .vanta-configurator-root .price {
+    font-size: 20px;
+    margin-left: 0;
+  }
+  .vanta-configurator-root .next {
+    height: 40px;
+    padding: 0 20px;
+  }
+  .vanta-configurator-root .tabs {
+    order: 5;
+    flex: 0 0 100%;
+    height: 40px;
+  }
+  .vanta-configurator-root #wheelCards {
+    left: 28px;
+    right: 28px;
+    bottom: 28px;
+    flex-direction: row;
+  }
+  .vanta-configurator-root .wc {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 14px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .vanta-configurator-root .wc img {
+    width: 72px;
+    height: 72px;
+    align-self: center;
+  }
+  .vanta-configurator-root .wc .t {
+    white-space: normal;
+  }
+  .vanta-configurator-root #matCards {
+    left: 28px;
+    right: 28px;
+    bottom: 24px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .vanta-configurator-root .mc {
+    flex: 0 0 190px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .vanta-configurator-root header.cfg-header {
+    padding: 14px 16px 0;
+    gap: 10px 14px;
+  }
+  .vanta-configurator-root .brand {
+    font-size: 16px;
+  }
+  .vanta-configurator-root .price {
+    font-size: 17px;
+  }
+  .vanta-configurator-root .next {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 11px;
+  }
+  .vanta-configurator-root .tabs {
+    height: 36px;
+  }
+  .vanta-configurator-root .tabs button {
+    font-size: 10px;
+  }
+  .vanta-configurator-root #arrow {
+    display: none;
+  }
+  .vanta-configurator-root .tk {
+    width: 130px;
+    margin-left: -65px;
+  }
+  .vanta-configurator-root .tk .n {
+    font-size: 13px;
+  }
+  .vanta-configurator-root .tk .nm {
+    font-size: 18px;
+  }
+  .vanta-configurator-root .tk .dot {
+    width: 20px;
+    height: 20px;
+  }
+  .vanta-configurator-root .tk:not(:last-child)::after {
+    right: -1px;
+  }
+  .vanta-configurator-root #wheelCards {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    gap: 8px;
+  }
+  .vanta-configurator-root .wc {
+    padding: 10px;
+    gap: 8px;
+  }
+  .vanta-configurator-root .wc img {
+    width: 58px;
+    height: 58px;
+  }
+  .vanta-configurator-root .wc .t {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .vanta-configurator-root .wc .t i {
+    width: auto;
+  }
+  .vanta-configurator-root .wc .s {
+    font-size: 10px;
+    margin-left: 0;
+  }
+  .vanta-configurator-root #matCards {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    gap: 10px;
+  }
+  .vanta-configurator-root .mc {
+    flex-basis: 150px;
+    height: 130px;
+    padding: 12px 14px;
+  }
+  .vanta-configurator-root .mc .t {
+    font-size: 12px;
+  }
+  .vanta-configurator-root .sw {
+    height: 54px;
+  }
+  .vanta-configurator-root #specs {
+    gap: 10px;
+  }
+  .vanta-configurator-root .spec {
+    padding: 14px;
+    min-height: 82px;
+  }
+  .vanta-configurator-root .spec p {
+    font-size: 14px;
+  }
+  .vanta-configurator-root #wThumb {
+    width: 50px;
+    height: 50px;
+  }
+  .vanta-configurator-root #mSw {
+    width: 50px;
+  }
+}
